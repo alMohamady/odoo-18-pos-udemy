@@ -9,5 +9,11 @@
               <span>world</span>
           </button>
       </xpath>
+
+      <xpath expr="//t[@t-if='props.showRemainingButtons']/div/OrderlineNoteButton" position="after">
+          <button class="btn btn-secondary btn-lg py-5" t-on-click="onMyButtonClick">
+               <i class="fa fa-pencil-square me-1" role="img" /> hello world
+          </button>
+      </xpath>
   </t>
 </templates>

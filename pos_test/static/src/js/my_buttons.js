@@ -9,6 +9,9 @@ patch(ControlButtons.prototype, {
     },
     onMyButtonHelloClick() {
         console.log('Hello');
+    },
+    onMyButtonClick() {
+        console.log('Hello wold');
     }
 });
 
