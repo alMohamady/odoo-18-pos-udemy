@@ -1,7 +1,9 @@
 /** @odoo-module **/
 
+import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { patch } from "@web/core/utils/patch";
+import { _t } from "@web/core/l10n/translation";
 
 patch(ControlButtons.prototype, {
     onMyButtonWorldClick() {
@@ -12,6 +14,10 @@ patch(ControlButtons.prototype, {
     },
     onMyButtonClick() {
         console.log('Hello wold');
+        this.dialog.add(AlertDialog, {
+          title: _t("Message title here"),
+          body: _t("Hello world from dialog alert")
+        });
     }
 });
 
