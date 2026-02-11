@@ -4,8 +4,12 @@ import { ControlButtons } from "@point_of_sale/app/screens/product_screen/contro
 import { patch } from "@web/core/utils/patch";
 
 patch(ControlButtons.prototype, {
-
-
+    onMyButtonWorldClick() {
+        console.log('world');
+    },
+    onMyButtonHelloClick() {
+        console.log('Hello');
+    }
 });
 
 

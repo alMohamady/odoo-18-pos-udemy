@@ -2,8 +2,11 @@
 <templates id="template" xml:space="preserve">
   <t t-name="pos_test.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
       <xpath expr="//OrderlineNoteButton" position="after" >
-          <button class="btn btn-secondary btn-lg py-5">
-              <span>Hello world</span>
+          <button class="btn btn-secondary btn-lg py-5" t-on-click="onMyButtonHelloClick">
+              <span>Hello</span>
+          </button>
+          <button class="btn btn-secondary btn-lg py-5" t-on-click="onMyButtonWorldClick">
+              <span>world</span>
           </button>
       </xpath>
   </t>
