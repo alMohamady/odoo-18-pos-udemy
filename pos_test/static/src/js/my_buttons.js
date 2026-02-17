@@ -1,6 +1,7 @@
 /** @odoo-module **/
 
 import { AlertDialog, ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { WarningDialog } from "@web/core/errors/error_dialogs";
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
@@ -19,21 +20,24 @@ patch(ControlButtons.prototype, {
     },
     onMyButtonClick() {
         console.log('Hello wold');
-        /*
-        this.myDialog.add(AlertDialog, {
-          title: _t("Message title here"),
-          body: _t("Hello world from dialog alert")
-        });*/
         this.myDialog.add(ConfirmationDialog, {
            body: "are you okay",
            confirmLabel: "yes",
            confirmClass: "btn-danger",
            confirm: () => {
               console.log("yes ia,m okay");
+              this.myDialog.add(AlertDialog, {
+                  title: _t("Message title here"),
+                  body: _t("Hello world from dialog alert")
+              });
            },
            cancelLabel: "no",
            cancel: () => {
               console.log('no iam not okay :(');
+              this.myDialog.add(WarningDialog, {
+                  title: "so you are not okay",
+                  message: "close the system and go",
+              });
            },
         })
     }
