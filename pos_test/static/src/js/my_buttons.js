@@ -11,6 +11,8 @@ import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks"
 
+import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog"
+
 
 patch(ControlButtons.prototype, {
     setup() {
@@ -55,13 +57,25 @@ patch(ControlButtons.prototype, {
             },
         });*/
 
+        /*
         this.myDialog.add(NumberPopup, {
             title: "Enter you number",
             startingValue: 100,
             getPayload: (number) => {
                 console.log('my number is =>', number);
             },
+        }); */
+
+        this.myDialog.add(FormViewDialog, {
+            resModel: "res.partner",
+            resId: 1,
+            onRecordSaved: async (record) => {
+                  this.action.doAction({
+                      type: "ir.actions.act_window_close"
+                  });
+            }
         });
+
     }
 });
 
