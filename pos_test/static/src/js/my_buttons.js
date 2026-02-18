@@ -2,10 +2,15 @@
 
 import { AlertDialog, ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { WarningDialog } from "@web/core/errors/error_dialogs";
+
+import { TextInputPopup } from "@point_of_sale/app/utils/input_popups/text_input_popup"
+import { NumberPopup } from "@point_of_sale/app/utils/input_popups/number_popup"
+
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks"
+
 
 patch(ControlButtons.prototype, {
     setup() {
@@ -20,7 +25,7 @@ patch(ControlButtons.prototype, {
     },
     onMyButtonClick() {
         console.log('Hello wold');
-        this.myDialog.add(ConfirmationDialog, {
+        /*this.myDialog.add(ConfirmationDialog, {
            body: "are you okay",
            confirmLabel: "yes",
            confirmClass: "btn-danger",
@@ -39,7 +44,24 @@ patch(ControlButtons.prototype, {
                   message: "close the system and go",
               });
            },
-        })
+        })*/
+
+        /*
+        this.myDialog.add(TextInputPopup, {
+            title: "Enter you number",
+            placeholder: "my-number",
+            getPayload: (number) => {
+                console.log('my number is =>', number);
+            },
+        });*/
+
+        this.myDialog.add(NumberPopup, {
+            title: "Enter you number",
+            startingValue: 100,
+            getPayload: (number) => {
+                console.log('my number is =>', number);
+            },
+        });
     }
 });
 
