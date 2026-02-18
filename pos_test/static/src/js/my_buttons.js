@@ -18,6 +18,7 @@ patch(ControlButtons.prototype, {
     setup() {
        super.setup();
        this.myDialog = useService('dialog');
+       this.myNotification = useService("notification");
     },
     onMyButtonWorldClick() {
         console.log('world');
@@ -66,6 +67,7 @@ patch(ControlButtons.prototype, {
             },
         }); */
 
+        /*
         this.myDialog.add(FormViewDialog, {
             resModel: "res.partner",
             resId: 1,
@@ -74,6 +76,12 @@ patch(ControlButtons.prototype, {
                       type: "ir.actions.act_window_close"
                   });
             }
+        });*/
+
+
+        // type: warning, info, danger
+        this.myNotification.add("Hello world" , {
+           type: "warning",
         });
 
     }
