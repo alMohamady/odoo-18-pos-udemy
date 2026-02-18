@@ -13,6 +13,9 @@ import { useService } from "@web/core/utils/hooks"
 
 import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog"
 
+import { InfoPopup } from "@pos_test/js/info_popup";
+import { makeAwaitable } from "@point_of_sale/app/store/make_awaitable_dialog";
+
 
 patch(ControlButtons.prototype, {
     setup() {
@@ -80,8 +83,25 @@ patch(ControlButtons.prototype, {
 
 
         // type: warning, info, danger
-        this.myNotification.add("Hello world" , {
+        /*this.myNotification.add("Hello world" , {
            type: "warning",
+        });*/
+
+        /*
+        const payload = await makeAwaitable(this.dialog, InfoPopup, {
+           title: "custom popup",
+        });
+        if (payload) {
+            console.log("payload =>", payload);
+        }*/
+
+        const order = this.pos.get_order();
+        this.myDialog.add(InfoPopup, {
+        
+            order: order,
+            getPayload: (payload) => {
+                console.log('my payload is =>', payload);
+            },
         });
 
     }

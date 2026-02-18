@@ -18,7 +18,9 @@
     'assets': {
         'point_of_sale._assets_pos': [
            'pos_test/static/src/js/my_buttons.js',
+           'pos_test/static/src/js/info_popup.js',
            'pos_test/static/src/xml/my_button.xml',
+           'pos_test/static/src/xml/info_popup.xml',
         ]
     }
 }
