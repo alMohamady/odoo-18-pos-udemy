@@ -7,7 +7,7 @@ patch(PosOrderline.prototype, {
     getDisplayData() {
        return {
             ...super.getDisplayData(),
-            description: this.get_product().description,
+            //description: this.get_product().description,
        }
     }
 });

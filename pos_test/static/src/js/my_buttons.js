@@ -17,17 +17,31 @@ import { InfoPopup } from "@pos_test/js/info_popup";
 import { makeAwaitable } from "@point_of_sale/app/store/make_awaitable_dialog";
 
 
+import { usePos } from "@point_of_sale/app/store/pos_hook";
+
+
 patch(ControlButtons.prototype, {
     setup() {
        super.setup();
        this.myDialog = useService('dialog');
        this.myNotification = useService("notification");
+       this.my_pos = usePos();
     },
     onMyButtonWorldClick() {
         console.log('world');
     },
     onMyButtonHelloClick() {
         console.log('Hello');
+        const order = this.my_pos.get_order();
+
+        if (!order) return;
+
+        const lines = order.get_orderlines();
+
+        lines.forEach(line => {
+           console.log('my line =', line);
+           order.removeOrderline(line);
+        });
     },
     onMyButtonClick() {
         console.log('Hello wold');
